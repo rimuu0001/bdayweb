@@ -1,0 +1,1060 @@
+
+/* =========================================================
+   LETTER SCREEN — PREMIUM BIRTHDAY DESIGN
+   Replace the entire old letter.css with this file
+========================================================= */
+
+.letter-screen,
+.letter-screen * {
+  box-sizing: border-box;
+}
+
+.letter-screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 620px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 8% 12%,
+      rgba(255, 213, 225, 0.55),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 92% 90%,
+      rgba(255, 211, 194, 0.5),
+      transparent 30%
+    ),
+    #fff9f2;
+
+  color: #774b43;
+  font-family: "Poppins", sans-serif;
+}
+
+/* =========================================================
+   OUTER FRAME — THIN AND ELEGANT
+========================================================= */
+
+.letter-page-frame {
+  position: absolute;
+  inset: 8px;
+  z-index: 30;
+
+  border: 1px solid rgba(164, 44, 44, 0.48);
+  border-radius: 12px;
+
+  pointer-events: none;
+}
+
+.letter-page-frame::after {
+  display: none;
+}
+
+/* =========================================================
+   TOP DECORATIVE AWNING
+========================================================= */
+
+.letter-awning {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 31px;
+
+  display: flex;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.awning-stripe {
+  flex: 1;
+  height: 25px;
+  min-width: 20px;
+}
+
+.awning-red {
+  background: #a80000;
+}
+
+.awning-cream {
+  background: #fff0d7;
+}
+
+.letter-awning::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 0;
+
+  width: 100%;
+  height: 12px;
+
+  background: radial-gradient(
+    ellipse at center,
+    #a80000 0%,
+    #a80000 60%,
+    transparent 65%
+  );
+
+  background-size: 65px 15px;
+  background-repeat: repeat-x;
+}
+
+/* =========================================================
+   CHERRY DECORATIONS
+========================================================= */
+
+.letter-cherry {
+  position: absolute;
+  z-index: 8;
+
+  font-size: 23px;
+
+  animation: cherryFloat 4s ease-in-out infinite;
+}
+
+.cherry-left {
+  top: 40px;
+  left: 25px;
+}
+
+.cherry-right {
+  top: 40px;
+  right: 25px;
+
+  animation-delay: 2s;
+}
+
+@keyframes cherryFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.letter-layout {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 65px 55px 70px;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.6fr)
+    minmax(300px, 0.8fr);
+
+  gap: 45px;
+
+  align-items: center;
+
+  opacity: 0;
+  transform: translateY(20px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.letter-layout.letter-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   LEFT LETTER PAPER
+========================================================= */
+
+.letter-paper {
+  position: relative;
+
+  width: 100%;
+  height: min(76vh, 620px);
+
+  background: #fffdf9;
+
+  border: 1px solid #e8c5b5;
+  border-radius: 12px;
+
+  padding: 40px;
+
+  box-shadow:
+    0 12px 35px rgba(100, 40, 30, 0.08);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Remove old inner outline */
+.letter-paper::before {
+  display: none;
+}
+
+/* =========================================================
+   LETTER TOP DECORATION
+========================================================= */
+
+.letter-paper-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 15px;
+
+  margin-bottom: 28px;
+
+  color: #b62d2d;
+  font-size: 17px;
+}
+
+.letter-paper-decoration span:nth-child(2) {
+  color: #d5a46a;
+}
+
+/* =========================================================
+   LETTER CONTENT
+========================================================= */
+
+.letter-paper-content {
+  position: relative;
+  z-index: 1;
+}
+
+.letter-title {
+  margin: 0 0 25px;
+
+  color: #8f2626;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(27px, 3vw, 42px);
+  font-weight: 500;
+  font-style: italic;
+
+  line-height: 1.3;
+}
+
+.letter-text {
+  color: #76594f;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(13px, 1vw, 15px);
+
+  line-height: 2;
+}
+
+.letter-text p {
+  margin: 0 0 17px;
+}
+
+/* =========================================================
+   LETTER FOOTER
+========================================================= */
+
+.letter-paper-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-top: 35px;
+
+  color: #b78a75;
+
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* =========================================================
+   RIGHT SURPRISE SECTION
+========================================================= */
+
+.letter-surprise-area {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+}
+
+/* Decorative small text */
+
+.surprise-decor {
+  text-align: center;
+
+  color: #ad4d43;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 3px;
+}
+
+.surprise-decor-top {
+  margin-bottom: 20px;
+}
+
+.surprise-decor-bottom {
+  margin-top: 20px;
+}
+
+/* =========================================================
+   SURPRISE CARD
+========================================================= */
+
+.surprise-card {
+  position: relative;
+
+  width: min(350px, 100%);
+
+  padding: 22px;
+
+  background: #fffdf9;
+
+  border: 1px solid #e8c5b5;
+  border-radius: 20px;
+
+  box-shadow:
+    0 12px 35px rgba(100, 40, 30, 0.10);
+
+  transform: none;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.surprise-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 18px 40px rgba(100, 40, 30, 0.14);
+}
+
+/* =========================================================
+   SURPRISE CARD HEADER
+========================================================= */
+
+.surprise-card-heading {
+  text-align: center;
+
+  margin-bottom: 20px;
+}
+
+.surprise-small-heart {
+  color: #c32645;
+  font-size: 27px;
+}
+
+.surprise-card-heading h2 {
+  margin: 8px 0;
+
+  color: #842525;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 27px;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.surprise-card-heading p {
+  margin: 0;
+
+  color: #b28a79;
+  font-size: 12px;
+}
+
+/* =========================================================
+   VIDEO PREVIEW
+========================================================= */
+
+.surprise-preview {
+  position: relative;
+
+  min-height: 330px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+
+  border: 1px solid #f0c8b6;
+  border-radius: 14px;
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      #ffe1e8,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      #ffe7d1,
+      transparent 50%
+    ),
+    linear-gradient(
+      135deg,
+      #fff0e9,
+      #ffe6ec
+    );
+}
+
+.preview-glow {
+  position: absolute;
+
+  width: 200px;
+  height: 200px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.45);
+
+  filter: blur(35px);
+}
+
+/* Preview content */
+
+.preview-content {
+  position: relative;
+  z-index: 2;
+
+  text-align: center;
+
+  padding: 20px;
+}
+
+.preview-heart {
+  font-size: 55px;
+
+  animation: previewHeart 2.2s ease-in-out infinite;
+}
+
+.preview-content h3 {
+  margin: 14px 0 10px;
+
+  color: #982c35;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  font-style: italic;
+}
+
+.preview-content p {
+  color: #a87c75;
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   VIDEO PLAY BUTTON
+========================================================= */
+
+.surprise-play-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 12px;
+
+  border: none;
+  border-radius: 50px;
+
+  padding: 14px 22px;
+  margin-top: 15px;
+
+  background: linear-gradient(
+    135deg,
+    #920000,
+    #cb3535
+  );
+
+  color: white;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 7px 20px rgba(155, 0, 0, 0.22);
+
+  transition: all 0.3s ease;
+}
+
+.surprise-play-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+
+  box-shadow:
+    0 12px 28px rgba(155, 0, 0, 0.3);
+}
+
+.play-circle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 25px;
+  height: 25px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.2);
+
+  font-size: 10px;
+}
+
+/* =========================================================
+   CARD FOOTER
+========================================================= */
+
+.surprise-card-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 18px;
+
+  color: #ad8472;
+
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* =========================================================
+   FLOWER DECORATION
+========================================================= */
+
+.letter-flower {
+  position: absolute;
+
+  right: -25px;
+  bottom: -25px;
+
+  font-size: 36px;
+
+  animation: flowerFloat 4s ease-in-out infinite;
+}
+
+@keyframes previewHeart {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes flowerFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(10deg);
+  }
+}
+
+/* =========================================================
+   CONTINUE BUTTON
+========================================================= */
+
+.letter-continue-btn {
+  position: absolute;
+
+  bottom: 25px;
+  right: 30px;
+
+  z-index: 35;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 10px;
+
+  border: none;
+  border-radius: 40px;
+
+  padding: 13px 25px;
+
+  color: white;
+
+  background: linear-gradient(
+    135deg,
+    #9c0000,
+    #c92c2c
+  );
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 7px 20px rgba(120, 0, 0, 0.22);
+
+  transition: all 0.3s ease;
+}
+
+.letter-continue-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 25px rgba(120, 0, 0, 0.3);
+}
+
+.letter-continue-btn span {
+  font-size: 17px;
+}
+
+/* =========================================================
+   VIDEO MODAL
+========================================================= */
+
+.surprise-modal {
+  position: fixed;
+  inset: 0;
+
+  z-index: 99999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #170707;
+
+  overflow: hidden;
+}
+
+.theater-background {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #3b1616,
+      #120505 75%
+    );
+}
+
+/* =========================================================
+   THEATER STAGE
+========================================================= */
+
+.theater-stage {
+  position: relative;
+
+  width: min(1000px, 90vw);
+  height: min(600px, 75vh);
+
+  background: #080808;
+
+  overflow: hidden;
+
+  border: 1px solid #d4a15a;
+  border-radius: 8px;
+
+  box-shadow:
+    0 0 40px rgba(0, 0, 0, 0.8),
+    0 0 15px rgba(210, 150, 75, 0.15);
+}
+
+/* Video container */
+
+.theater-video-container {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  opacity: 0;
+
+  transition: opacity 1s ease;
+}
+
+.theater-video-container.video-visible {
+  opacity: 1;
+}
+
+.surprise-video {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  background: black;
+}
+
+/* =========================================================
+   THEATER CURTAINS
+========================================================= */
+
+.theater-curtain {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  width: 50%;
+
+  z-index: 5;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #5a0000 0px,
+      #850808 20px,
+      #a20b0b 40px,
+      #650000 60px,
+      #8d0000 80px
+    );
+
+  box-shadow:
+    inset -15px 0 30px rgba(0, 0, 0, 0.3),
+    inset 15px 0 30px rgba(255, 80, 80, 0.08);
+}
+
+.curtain-left {
+  left: 0;
+
+  border-right: 3px solid #d4a15a;
+
+  transform: translateX(0);
+
+  transition:
+    transform 1.8s cubic-bezier(0.75, 0, 0.2, 1);
+}
+
+.curtain-right {
+  right: 0;
+
+  border-left: 3px solid #d4a15a;
+
+  transform: translateX(0);
+
+  transition:
+    transform 1.8s cubic-bezier(0.75, 0, 0.2, 1);
+}
+
+/* Open curtain animation */
+
+.curtain-left.curtain-open {
+  transform: translateX(-100%);
+}
+
+.curtain-right.curtain-open {
+  transform: translateX(100%);
+}
+
+/* Curtain folds */
+
+.curtain-folds {
+  position: absolute;
+  inset: 0;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      rgba(0, 0, 0, 0.15) 12px,
+      rgba(255, 100, 100, 0.08) 25px,
+      transparent 40px
+    );
+}
+
+/* =========================================================
+   CURTAIN CENTER MESSAGE
+========================================================= */
+
+.curtain-center {
+  position: absolute;
+
+  z-index: 8;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  color: #ffe6c5;
+
+  text-align: center;
+
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+.curtain-center-heart {
+  font-size: 60px;
+
+  animation: centerHeartBeat 1.5s infinite;
+}
+
+.curtain-center p {
+  color: #ffe6c5;
+
+  font-family: Georgia, serif;
+  font-style: italic;
+
+  font-size: 20px;
+}
+
+.curtain-center.center-hidden {
+  opacity: 0;
+
+  transform:
+    translate(-50%, -50%)
+    scale(0.5);
+}
+
+@keyframes centerHeartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+.theater-close-btn {
+  position: absolute;
+
+  top: 22px;
+  right: 25px;
+
+  z-index: 20;
+
+  width: 45px;
+  height: 45px;
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+
+  background: rgba(120, 0, 0, 0.8);
+
+  color: white;
+
+  font-size: 30px;
+
+  cursor: pointer;
+
+  transition: transform 0.3s ease;
+}
+
+.theater-close-btn:hover {
+  transform: rotate(90deg);
+}
+
+/* =========================================================
+   VIDEO WAITING MESSAGE
+========================================================= */
+
+.theater-message {
+  position: absolute;
+
+  bottom: 35px;
+
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  color: #f8dfc0;
+
+  font-family: Georgia, serif;
+  font-style: italic;
+
+  font-size: 16px;
+}
+
+.theater-message span {
+  animation: messageSparkle 1.5s infinite alternate;
+}
+
+@keyframes messageSparkle {
+  from {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+  .letter-layout {
+    grid-template-columns:
+      minmax(0, 1.3fr)
+      minmax(270px, 0.8fr);
+
+    gap: 30px;
+
+    padding: 65px 35px 65px;
+  }
+
+  .letter-paper {
+    padding: 32px;
+  }
+
+  .surprise-card {
+    padding: 17px;
+  }
+
+  .surprise-preview {
+    min-height: 280px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .letter-screen {
+    height: 100dvh;
+    min-height: 650px;
+
+    overflow-y: auto;
+  }
+
+  .letter-layout {
+    height: auto;
+    min-height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 65px 25px 100px;
+
+    gap: 35px;
+  }
+
+  .letter-paper {
+    width: 100%;
+    height: auto;
+
+    min-height: 400px;
+
+    padding: 30px 23px;
+  }
+
+  .letter-title {
+    font-size: 30px;
+  }
+
+  .letter-text {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .letter-surprise-area {
+    width: 100%;
+
+    padding-bottom: 30px;
+  }
+
+  .surprise-card {
+    width: min(350px, 100%);
+  }
+
+  .surprise-preview {
+    min-height: 280px;
+  }
+
+  .letter-continue-btn {
+    position: fixed;
+
+    bottom: 20px;
+    right: 25px;
+  }
+
+  .theater-stage {
+    width: 95vw;
+    height: 65vh;
+  }
+
+  .theater-close-btn {
+    top: 12px;
+    right: 12px;
+  }
+
+  .theater-message {
+    bottom: 15px;
+    font-size: 13px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+  .letter-layout {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .letter-paper {
+    padding: 25px 18px;
+  }
+
+  .letter-title {
+    font-size: 26px;
+  }
+
+  .surprise-card {
+    padding: 15px;
+  }
+
+  .surprise-preview {
+    min-height: 250px;
+  }
+
+  .surprise-card-heading h2 {
+    font-size: 23px;
+  }
+}

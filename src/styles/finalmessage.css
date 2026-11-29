@@ -1,0 +1,840 @@
+/* =========================================
+   FINAL CELEBRATION SCREEN
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+.final-screen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 550px;
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #fff0f6,
+        #ffe1ec,
+        #fff5f9,
+        #ffdce9
+    );
+
+    cursor: pointer;
+    isolation: isolate;
+}
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.final-gradient {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        radial-gradient(circle at 15% 20%, #ffffff, transparent 35%),
+        radial-gradient(circle at 85% 75%, #ffb6d5, transparent 40%);
+}
+
+.background-glow {
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.4;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glow-one {
+    background: #ff94bd;
+    top: -100px;
+    left: -100px;
+}
+
+.glow-two {
+    background: #ffc4df;
+    bottom: -100px;
+    right: -100px;
+}
+
+.glow-three {
+    background: #ffe28b;
+    top: 45%;
+    left: 40%;
+}
+
+/* =========================================
+   TEXT
+========================================= */
+
+.final-text {
+    position: relative;
+    z-index: 8;
+
+    width: 100%;
+    text-align: center;
+    padding: 15px 20px;
+
+    opacity: 0;
+    transform: translateY(30px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+
+    margin-top: 10px;
+}
+
+.final-text.text-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.final-small-heading {
+    color: #d85c86;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+
+    margin-bottom: 15px;
+}
+
+.annoy-text {
+    font-size: clamp(25px, 5vw, 55px);
+    font-weight: 900;
+
+    color: #d92f55;
+
+    margin: 0;
+    letter-spacing: 2px;
+    line-height: 1.2;
+
+    text-shadow:
+        2px 2px 0 white,
+        0 0 20px #ffb4ce;
+
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+.rest-of-life {
+    font-size: clamp(16px, 2vw, 25px);
+    color: #87546b;
+
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+.text-decoration {
+    color: #ec739c;
+    font-size: 25px;
+
+    margin-top: 12px;
+
+    animation: decorationPulse 2s infinite;
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow:
+            2px 2px 0 white,
+            0 0 8px #ffb4ce;
+    }
+
+    to {
+        text-shadow:
+            2px 2px 0 white,
+            0 0 25px #ff8ab8;
+    }
+}
+
+@keyframes decorationPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* =========================================
+   TOP HEART
+========================================= */
+
+.top-heart {
+    position: absolute;
+    top: 20px;
+    z-index: 10;
+
+    font-size: 45px;
+
+    opacity: 0;
+    transform: scale(0);
+
+    transition: all 0.8s ease;
+}
+
+.top-heart.heart-visible {
+    opacity: 1;
+    transform: scale(1);
+
+    animation: heartBeat 1.5s infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* =========================================
+   DOLL CONTAINER - CENTER
+========================================= */
+
+.final-bears {
+    position: relative;
+    z-index: 7;
+
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-top: 20px;
+
+    overflow: visible;
+}
+
+/* Only the existing right doll */
+
+.bear-right {
+    width: clamp(160px, 25vw, 260px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+
+    opacity: 0;
+    transform: translateY(40px) scale(0.8);
+
+    transform-origin: center bottom;
+}
+
+/* =========================================
+   ROUND DOLL SHAPE
+========================================= */
+
+.bear-svg-right {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-height: 320px;
+
+    overflow: visible;
+
+    filter:
+        drop-shadow(0 12px 15px rgba(194, 119, 143, 0.18));
+}
+
+/* Make doll appear soft and rounded */
+
+.bear-svg-right ellipse,
+.bear-svg-right circle {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================
+   DOLL APPEARANCE
+========================================= */
+
+.final-bears.bears-visible .bear-right {
+    animation:
+        dollAppear 1s ease forwards,
+        dollDance 3s ease-in-out 1s infinite;
+}
+
+@keyframes dollAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.7);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(-10px) scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   CUTE DANCE
+========================================= */
+
+@keyframes dollDance {
+    0% {
+        transform: translateY(0) rotate(-7deg) scale(1);
+    }
+
+    15% {
+        transform: translateY(-18px) rotate(7deg) scale(1.04);
+    }
+
+    30% {
+        transform: translateY(0) rotate(-7deg) scale(1);
+    }
+
+    45% {
+        transform: translateY(-23px) rotate(7deg) scale(1.05);
+    }
+
+    60% {
+        transform: translateY(0) rotate(-5deg) scale(1);
+    }
+
+    75% {
+        transform: translateY(-12px) rotate(5deg) scale(1.03);
+    }
+
+    100% {
+        transform: translateY(0) rotate(-7deg) scale(1);
+    }
+}
+
+/* =========================================
+   ARM DANCE
+========================================= */
+
+.right-arm {
+    transform-origin: 105px 112px;
+
+    animation:
+        rightArmDance 2.5s ease-in-out infinite;
+}
+
+.hug-arm-right {
+    transform-origin: 35px 110px;
+
+    animation:
+        leftArmDance 2.5s ease-in-out infinite;
+}
+
+@keyframes rightArmDance {
+    0%, 100% {
+        transform: rotate(-25deg);
+    }
+
+    50% {
+        transform: rotate(-48deg);
+    }
+}
+
+@keyframes leftArmDance {
+    0%, 100% {
+        transform: rotate(45deg);
+    }
+
+    50% {
+        transform: rotate(18deg);
+    }
+}
+
+/* =========================================
+   HUG HEARTS
+========================================= */
+
+.hug-hearts {
+    position: absolute;
+    z-index: 9;
+
+    top: 57%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) scale(0);
+
+    font-size: 45px;
+
+    pointer-events: none;
+    opacity: 0;
+}
+
+.hug-hearts-visible {
+    animation: hugHeartMain 2s ease-in-out 1s infinite;
+}
+
+.hug-hearts span {
+    position: absolute;
+    font-size: 25px;
+}
+
+.hug-hearts span:nth-child(1) {
+    top: -30px;
+    left: -40px;
+}
+
+.hug-hearts span:nth-child(2) {
+    top: 20px;
+    right: -40px;
+}
+
+.hug-hearts span:nth-child(3) {
+    top: -50px;
+    right: -20px;
+}
+
+@keyframes hugHeartMain {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.3);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -100%) scale(1.4);
+    }
+}
+
+/* =========================================
+   CONFETTI
+========================================= */
+
+.confetti-container {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.confetti {
+    position: absolute;
+    top: -30px;
+
+    border-radius: 3px;
+    opacity: 0.9;
+
+    animation: confettiFall linear infinite;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(50vh) rotate(360deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   BALLOONS
+========================================= */
+
+.balloon-container {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -120px;
+
+    animation: balloonFloat 8s linear infinite;
+}
+
+.balloon-body {
+    display: block;
+
+    font-size: clamp(35px, 5vw, 65px);
+
+    animation: balloonWiggle 2s ease-in-out infinite;
+}
+
+.balloon-pop {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+
+    font-size: 25px;
+
+    opacity: 0;
+    animation: popSparkle 8s infinite;
+}
+
+.balloon-1 {
+    left: 3%;
+    animation-duration: 8s;
+}
+
+.balloon-2 {
+    left: 13%;
+    animation-duration: 10s;
+}
+
+.balloon-3 {
+    left: 25%;
+    animation-duration: 9s;
+}
+
+.balloon-4 {
+    left: 38%;
+    animation-duration: 11s;
+}
+
+.balloon-5 {
+    left: 52%;
+    animation-duration: 8.5s;
+}
+
+.balloon-6 {
+    left: 65%;
+    animation-duration: 10.5s;
+}
+
+.balloon-7 {
+    left: 77%;
+    animation-duration: 9.5s;
+}
+
+.balloon-8 {
+    left: 90%;
+    animation-duration: 11s;
+}
+
+.balloon-9 {
+    left: 8%;
+    animation-duration: 12s;
+}
+
+.balloon-10 {
+    left: 32%;
+    animation-duration: 10s;
+}
+
+.balloon-11 {
+    left: 72%;
+    animation-duration: 12s;
+}
+
+.balloon-12 {
+    left: 96%;
+    animation-duration: 9s;
+}
+
+@keyframes balloonFloat {
+    0% {
+        transform: translateY(0) rotate(-10deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    45% {
+        transform: translateY(-45vh) rotate(10deg);
+    }
+
+    75% {
+        transform: translateY(-75vh) rotate(-10deg);
+        opacity: 1;
+    }
+
+    90% {
+        transform: translateY(-90vh) scale(1.3);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes balloonWiggle {
+    0%, 100% {
+        transform: rotate(-8deg);
+    }
+
+    50% {
+        transform: rotate(8deg);
+    }
+}
+
+@keyframes popSparkle {
+    0%, 75%, 100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    85% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+
+    95% {
+        opacity: 0;
+        transform: scale(2.5);
+    }
+}
+
+/* =========================================
+   FLOATING HEARTS
+========================================= */
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+
+    z-index: 5;
+    pointer-events: none;
+
+    animation: floatingHeart linear infinite;
+}
+
+@keyframes floatingHeart {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-50vh) rotate(180deg);
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   SPARKLES
+========================================= */
+
+.celebration-sparkles {
+    position: absolute;
+    bottom: 12%;
+
+    z-index: 8;
+
+    font-size: clamp(16px, 3vw, 30px);
+
+    animation: sparkleAnimation 2s ease-in-out infinite alternate;
+}
+
+@keyframes sparkleAnimation {
+    from {
+        transform: scale(0.85);
+        opacity: 0.6;
+    }
+
+    to {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   BOTTOM MESSAGE
+========================================= */
+
+.tap-hint {
+    position: absolute;
+    bottom: 18px;
+
+    z-index: 10;
+
+    color: #b36b88;
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    opacity: 0.8;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    .final-screen {
+        min-height: 100dvh;
+        padding: 10px;
+    }
+
+    .final-text {
+        margin-top: 35px;
+        padding: 10px;
+    }
+
+    .annoy-text {
+        font-size: clamp(24px, 8vw, 40px);
+        letter-spacing: 1px;
+    }
+
+    .rest-of-life {
+        font-size: 17px;
+    }
+
+    .final-bears {
+        margin-top: 10px;
+    }
+
+    .bear-right {
+        width: 48vw;
+        max-width: 210px;
+    }
+
+    .bear-svg-right {
+        max-height: 270px;
+    }
+
+    .hug-hearts {
+        top: 58%;
+    }
+
+    .celebration-sparkles {
+        bottom: 12%;
+    }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+    .final-text {
+        margin-top: 30px;
+    }
+
+    .final-small-heading {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .final-bears {
+        margin-top: 5px;
+    }
+
+    .bear-right {
+        width: 50vw;
+        max-width: 180px;
+    }
+
+    .bear-svg-right {
+        max-height: 230px;
+    }
+
+    .tap-hint {
+        font-size: 11px;
+    }
+
+    .top-heart {
+        font-size: 35px;
+    }
+}
+
+/* =========================================
+   SHORT SCREEN
+========================================= */
+
+@media (max-height: 650px) {
+
+    .final-screen {
+        min-height: 100vh;
+        justify-content: center;
+    }
+
+    .final-text {
+        margin-top: 0;
+        padding: 5px 15px;
+    }
+
+    .final-small-heading {
+        margin-bottom: 5px;
+    }
+
+    .rest-of-life {
+        margin-top: 8px;
+    }
+
+    .text-decoration {
+        margin-top: 5px;
+    }
+
+    .final-bears {
+        margin-top: 0;
+    }
+
+    .bear-right {
+        width: clamp(120px, 22vh, 180px);
+    }
+
+    .bear-svg-right {
+        max-height: 180px;
+    }
+
+    .celebration-sparkles {
+        bottom: 8%;
+    }
+}

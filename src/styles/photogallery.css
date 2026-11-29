@@ -1,0 +1,889 @@
+/* =========================================
+   SISTER MEMORY SCRAPBOOK
+========================================= */
+
+.gallery-screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(circle at 10% 15%, #ffe4ef 0%, transparent 30%),
+    radial-gradient(circle at 90% 85%, #e9ddff 0%, transparent 35%),
+    linear-gradient(135deg, #fff8f1, #fff0f7 50%, #f8f0ff);
+
+  font-family: "Poppins", sans-serif;
+  color: #69465f;
+}
+
+/* =========================================
+   BACKGROUND ORBS
+========================================= */
+
+.gallery-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gallery-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.5;
+}
+
+.orb-one {
+  width: 350px;
+  height: 350px;
+  background: #ffd4e7;
+  top: -120px;
+  left: -100px;
+}
+
+.orb-two {
+  width: 280px;
+  height: 280px;
+  background: #e5d5ff;
+  right: -100px;
+  bottom: -90px;
+}
+
+.orb-three {
+  width: 180px;
+  height: 180px;
+  background: #ffe5c9;
+  right: 20%;
+  top: 15%;
+}
+
+/* =========================================
+   FLOATING DECORATIONS
+========================================= */
+
+.gallery-floating-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-heart,
+.floating-star,
+.floating-flower,
+.floating-sparkle {
+  position: absolute;
+  animation: decorationFloat 5s ease-in-out infinite;
+}
+
+.floating-heart {
+  color: #ed91b9;
+  font-size: 40px;
+}
+
+.heart-one {
+  top: 15%;
+  left: 8%;
+  animation-delay: 0s;
+}
+
+.heart-two {
+  bottom: 18%;
+  right: 9%;
+  font-size: 30px;
+  animation-delay: 2s;
+}
+
+.floating-star {
+  color: #c9a0e8;
+  font-size: 30px;
+}
+
+.star-one {
+  top: 23%;
+  right: 13%;
+}
+
+.star-two {
+  bottom: 24%;
+  left: 12%;
+  animation-delay: 1.5s;
+}
+
+.floating-flower {
+  font-size: 30px;
+}
+
+.flower-one {
+  left: 4%;
+  top: 50%;
+  animation-delay: 1s;
+}
+
+.flower-two {
+  right: 5%;
+  top: 55%;
+  animation-delay: 2.5s;
+}
+
+.floating-sparkle {
+  color: #e5a4c6;
+  font-size: 25px;
+}
+
+.sparkle-one {
+  left: 18%;
+  top: 32%;
+}
+
+.sparkle-two {
+  right: 20%;
+  bottom: 35%;
+  animation-delay: 2s;
+}
+
+@keyframes decorationFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(8deg);
+  }
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.gallery-back-btn {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  z-index: 10;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+
+  color: #9b6687;
+  padding: 11px 20px;
+  border-radius: 30px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gallery-back-btn span {
+  margin-right: 5px;
+}
+
+.gallery-back-btn:hover {
+  background: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(202, 126, 166, 0.2);
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.gallery-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1250px;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px 40px;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.gallery-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 600;
+  color: #c184a7;
+
+  margin-bottom: 14px;
+}
+
+.gallery-eyebrow span {
+  font-size: 18px;
+  color: #e99ac0;
+}
+
+.gallery-header h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+
+  font-size: clamp(36px, 4vw, 58px);
+  font-weight: 500;
+  color: #80546f;
+  letter-spacing: -1px;
+}
+
+.gallery-title-accent {
+  color: #d47ca8;
+  font-style: italic;
+}
+
+.gallery-description {
+  margin-top: 14px;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.7;
+
+  color: #a37d96;
+}
+
+.gallery-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin-top: 20px;
+}
+
+.gallery-divider > span:not(.divider-heart) {
+  width: 65px;
+  height: 1px;
+  background: #e8bdd5;
+}
+
+.divider-heart {
+  color: #db8db7;
+  font-size: 22px;
+}
+
+/* =========================================
+   THREE MEMORY CARDS
+========================================= */
+
+.gallery-frames {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 35px;
+  width: 100%;
+}
+
+.memory-card {
+  width: 300px;
+  max-width: 30%;
+  opacity: 0;
+  transform: translateY(45px) rotate(0deg);
+}
+
+.frames-visible .memory-card {
+  animation: memoryReveal 0.8s ease forwards;
+}
+
+.memory-card-1 {
+  transform: rotate(-5deg) translateY(30px);
+}
+
+.memory-card-2 {
+  transform: rotate(2deg) translateY(30px);
+}
+
+.memory-card-3 {
+  transform: rotate(5deg) translateY(30px);
+}
+
+@keyframes memoryReveal {
+  from {
+    opacity: 0;
+    transform: translateY(50px) rotate(0deg) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--card-rotation)) scale(1);
+  }
+}
+
+.memory-card-1 {
+  --card-rotation: -5deg;
+}
+
+.memory-card-2 {
+  --card-rotation: 2deg;
+}
+
+.memory-card-3 {
+  --card-rotation: 5deg;
+}
+
+.memory-card-inner {
+  position: relative;
+  padding: 18px 18px 15px;
+
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  border-radius: 8px;
+
+  box-shadow:
+    0 15px 35px rgba(173, 117, 153, 0.14),
+    0 3px 10px rgba(173, 117, 153, 0.08);
+
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.memory-card:hover .memory-card-inner {
+  transform: translateY(-15px) rotate(0deg) scale(1.04);
+
+  box-shadow:
+    0 25px 50px rgba(173, 117, 153, 0.25),
+    0 5px 15px rgba(173, 117, 153, 0.12);
+}
+
+/* =========================================
+   TOP DECORATION
+========================================= */
+
+.memory-top-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  margin-bottom: 12px;
+
+  color: #d79abc;
+  font-size: 13px;
+}
+
+.memory-top-decoration span:nth-child(2) {
+  font-size: 18px;
+}
+
+/* =========================================
+   PHOTO FRAME
+========================================= */
+
+.memory-photo-frame {
+  position: relative;
+  background: #fff;
+  padding: 8px;
+
+  border-radius: 5px;
+  box-shadow: 0 3px 12px rgba(120, 80, 110, 0.12);
+}
+
+.memory-photo {
+  position: relative;
+  width: 100%;
+  height: 250px;
+
+  overflow: hidden;
+  border-radius: 3px;
+
+  background: linear-gradient(
+    135deg,
+    #ffe5f0,
+    #f2e6ff,
+    #fff0dd
+  );
+}
+
+.memory-photo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  display: block;
+
+  transition: transform 0.6s ease;
+}
+
+.memory-card:hover .memory-photo img {
+  transform: scale(1.08);
+}
+
+/* =========================================
+   PHOTO PLACEHOLDER
+========================================= */
+
+.memory-placeholder {
+  position: absolute;
+  inset: 0;
+
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 221, 239, 0.9),
+      rgba(233, 220, 255, 0.9)
+    );
+
+  color: #a47598;
+}
+
+.memory-placeholder span {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+.memory-placeholder p {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+/* =========================================
+   PHOTO OVERLAY
+========================================= */
+
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 180, 215, 0);
+  transition: background 0.4s ease;
+}
+
+.photo-overlay span {
+  font-size: 50px;
+  color: white;
+
+  opacity: 0;
+  transform: scale(0.5);
+
+  transition: all 0.4s ease;
+}
+
+.memory-card:hover .photo-overlay {
+  background: rgba(255, 180, 215, 0.2);
+}
+
+.memory-card:hover .photo-overlay span {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* =========================================
+   DECORATIVE TAPE
+========================================= */
+
+.memory-tape {
+  position: absolute;
+  width: 75px;
+  height: 24px;
+
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-5deg);
+
+  background: rgba(247, 203, 222, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+
+  backdrop-filter: blur(2px);
+  z-index: 5;
+}
+
+.tape-2 {
+  background: rgba(220, 207, 247, 0.75);
+  transform: translateX(-50%) rotate(4deg);
+}
+
+.tape-3 {
+  background: rgba(255, 222, 187, 0.75);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+/* =========================================
+   CAPTIONS
+========================================= */
+
+.memory-caption {
+  text-align: center;
+  padding: 18px 5px 10px;
+}
+
+.memory-caption h3 {
+  margin: 0;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+
+  color: #96647f;
+}
+
+.memory-caption p {
+  margin: 8px 0 0;
+
+  font-size: 11px;
+  line-height: 1.6;
+
+  color: #bd91ad;
+}
+
+/* =========================================
+   BOTTOM CARD DECORATION
+========================================= */
+
+.memory-bottom-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 10px;
+
+  font-size: 10px;
+  color: #d4a0bd;
+  letter-spacing: 1px;
+}
+
+.memory-bottom-decoration span:first-child,
+.memory-bottom-decoration span:last-child {
+  font-size: 12px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.gallery-footer {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.footer-heart {
+  color: #dc91b6;
+  font-size: 26px;
+
+  animation: footerHeartBeat 2s infinite;
+}
+
+.footer-message {
+  margin: 7px 0;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 23px;
+  font-style: italic;
+
+  color: #98718b;
+}
+
+.footer-message span {
+  color: #d17fa8;
+}
+
+.footer-small {
+  margin: 0;
+
+  font-size: 12px;
+  color: #b38da7;
+}
+
+@keyframes footerHeartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+  .gallery-content {
+    padding: 25px;
+  }
+
+  .gallery-frames {
+    gap: 20px;
+  }
+
+  .memory-card {
+    max-width: 31%;
+  }
+
+  .memory-photo {
+    height: 220px;
+  }
+
+  .memory-caption h3 {
+    font-size: 19px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .gallery-screen {
+    height: 100dvh;
+    min-height: 650px;
+    overflow-y: auto;
+  }
+
+  .gallery-content {
+    height: auto;
+    min-height: 100%;
+    justify-content: flex-start;
+
+    padding: 85px 20px 35px;
+  }
+
+  .gallery-back-btn {
+    top: 15px;
+    left: 15px;
+  }
+
+  .gallery-header {
+    margin-bottom: 25px;
+  }
+
+  .gallery-header h1 {
+    font-size: 36px;
+  }
+
+  .gallery-description {
+    font-size: 15px;
+  }
+
+  .gallery-frames {
+    flex-direction: column;
+    gap: 35px;
+  }
+
+  .memory-card {
+    width: 300px;
+    max-width: 90%;
+  }
+
+  .memory-card-1 {
+    --card-rotation: -3deg;
+  }
+
+  .memory-card-2 {
+    --card-rotation: 2deg;
+  }
+
+  .memory-card-3 {
+    --card-rotation: -2deg;
+  }
+
+  .memory-photo {
+    height: 270px;
+  }
+
+  .gallery-footer {
+    margin-top: 35px;
+    padding-bottom: 20px;
+  }
+
+  .footer-message {
+    font-size: 21px;
+  }
+
+  .floating-heart,
+  .floating-flower {
+    font-size: 23px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+  .gallery-header h1 {
+    font-size: 30px;
+  }
+
+  .memory-card {
+    width: 270px;
+  }
+
+  .memory-photo {
+    height: 230px;
+  }
+
+  .gallery-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+}
+/* =========================================
+   FIX HEADER + FOOTER VISIBILITY
+========================================= */
+
+.gallery-screen {
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gallery-content {
+  height: 100%;
+  min-height: 0;
+  padding: 45px 35px 20px;
+  justify-content: space-between;
+}
+
+/* Heading */
+.gallery-header {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.gallery-eyebrow {
+  margin-bottom: 8px;
+}
+
+.gallery-header h1 {
+  font-size: clamp(36px, 4vw, 52px);
+}
+
+.gallery-description {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.gallery-divider {
+  margin-top: 12px;
+}
+
+/* Photo frames */
+.gallery-frames {
+  flex-shrink: 0;
+  gap: 30px;
+}
+
+.memory-card {
+  width: 270px;
+  max-width: 30%;
+}
+
+.memory-card-inner {
+  padding: 14px 14px 12px;
+}
+
+.memory-photo {
+  height: 210px;
+}
+
+/* Captions */
+.memory-caption {
+  padding: 12px 4px 6px;
+}
+
+.memory-caption h3 {
+  font-size: 19px;
+}
+
+.memory-caption p {
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.memory-bottom-decoration {
+  margin-top: 7px;
+}
+
+/* Footer */
+.gallery-footer {
+  flex-shrink: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+}
+
+.footer-heart {
+  font-size: 21px;
+}
+
+.footer-message {
+  font-size: 21px;
+  margin: 3px 0;
+}
+
+.footer-small {
+  font-size: 11px;
+}
+
+/* =========================================
+   SMALL HEIGHT SCREENS
+========================================= */
+
+@media (max-height: 750px) and (min-width: 701px) {
+  .gallery-content {
+    padding-top: 30px;
+    padding-bottom: 12px;
+  }
+
+  .gallery-header h1 {
+    font-size: 42px;
+  }
+
+  .gallery-description {
+    font-size: 14px;
+  }
+
+  .memory-photo {
+    height: 185px;
+  }
+
+  .memory-card-inner {
+    padding: 12px;
+  }
+
+  .gallery-footer {
+    margin-top: 5px;
+  }
+
+  .footer-message {
+    font-size: 19px;
+  }
+}

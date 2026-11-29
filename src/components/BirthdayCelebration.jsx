@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import CONFIG from "../config";
-import "../styles/Celebration.css";
+import "../styles/celebration.css";
 
 /* =========================================
    PHOTO GALLERY

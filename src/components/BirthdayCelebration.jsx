@@ -19,6 +19,7 @@ function PhotoGallery({ onBack }) {
       caption: "Little Princess 👑",
       subtitle: "Always deserves the whole world and more ✨",
       icon: "💕",
+      
     },
     {
       caption: "Sweet Little Soul🩷",
